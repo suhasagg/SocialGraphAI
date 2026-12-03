@@ -296,3 +296,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Measure topic recall, provenance, temporal relevance and refusal behavior; no measured Google benchmark claimed.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Social topic discovery and public-content evidence.** Reuse app/store.py, embedding.py, agents.py, connectors.py and canonical post models. Add only approved Page/Instagram professional-account sources, not unrestricted Facebook social graph scraping.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Public-content topic graph
+
+![SocialGraphAI: Public-content topic graph](docs/graphics/meta-facebook/01-public-content-topic-graph.svg)
+
+**Concept and step-by-step workflow:** Resolve contextual theme, retrieve permitted posts/media metadata, traverse related topics and retain source timestamps. Produce aggregate topic finding without profiling individuals.
+
+**Diagram reading guide:** Topic → Authorized Page post; Topic → Instagram media; Topic → Related topic; Authorized Page post → Source timestamp; Topic → Aggregate finding. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend canonical post schema and store adjacency with source/account/media type; add approved Graph API adapter alongside existing connectors.
+
+**Expected outputs, failure handling and validation:** Missing permission or source yields abstention; no private friends graph or unrestricted public-content access.
+
+### 02. Hybrid social retrieval
+
+![SocialGraphAI: Hybrid social retrieval](docs/graphics/meta-facebook/02-hybrid-social-retrieval.svg)
+
+**Concept and step-by-step workflow:** Fuse lexical and vector candidates then expand permitted graph neighbors, deduplicate sources and validate result-local citations.
+
+**Diagram reading guide:** Research query → Lexical rank; Research query → Vector rank; Lexical rank → Bounded topic expansion; Vector rank → Bounded topic expansion; Bounded topic expansion → Cited answer. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse embedding.py/store.py and agents.py evaluator; add channel-specific normalization and source filters.
+
+**Expected outputs, failure handling and validation:** Test duplicates, depth limits and fabricated evidence IDs; no invented public posts.
+
+### 03. Narrative trend timeline
+
+![SocialGraphAI: Narrative trend timeline](docs/graphics/meta-facebook/03-narrative-trend-timeline.svg)
+
+**Concept and step-by-step workflow:** Compare authorized aggregate activity and theme changes between equivalent windows, account for source coverage and missing dates.
+
+**Diagram reading guide:** Topic observed → Window A summary → Window B summary → Source refresh → Trend review. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse narrative/activity specialists; add Page/Instagram metric definitions and timestamp granularity.
+
+**Expected outputs, failure handling and validation:** Sparse or changed coverage is reported; social activity does not prove demand or causality.
+
+### 04. Sentiment evidence matrix
+
+![SocialGraphAI: Sentiment evidence matrix](docs/graphics/meta-facebook/04-sentiment-evidence-matrix.svg)
+
+**Concept and step-by-step workflow:** Aggregate sentiment on topic evidence rather than individual people; retain conflicting examples and disclose ambiguity.
+
+**Diagram reading guide:** Independent dimensions: Positive text evidence; Negative text evidence; Mixed context; Sarcasm uncertainty; Coverage; Manual review. No measured values are implied.
+
+**How to adapt the current repository:** Extend existing sentiment specialist with confidence/coverage fields and explicit aggregate-only output.
+
+**Expected outputs, failure handling and validation:** Test irony, mixed language and contradictory sources; avoid sensitive personal inference.
+
+### 05. Page and media ingestion
+
+![SocialGraphAI: Page and media ingestion](docs/graphics/meta-facebook/05-page-and-media-ingestion.svg)
+
+**Concept and step-by-step workflow:** Read only permitted business/Page or professional-account resources, normalize stable IDs, content/time and access status, then stage graph/index update.
+
+**Diagram reading guide:** Approved account scope → Graph API response → Normalize source record → Versioned graph → Index refresh. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Add read adapter to connectors.py and extend store.py source lineage; verify product permissions and app review first.
+
+**Expected outputs, failure handling and validation:** Reject incomplete pages, revoked scope and unsupported resource; respect retention/deletion.
+
+### 06. Contextual campaign research
+
+![SocialGraphAI: Contextual campaign research](docs/graphics/meta-facebook/06-contextual-campaign-research.svg)
+
+**Concept and step-by-step workflow:** Map approved aggregate topic evidence to a possible creative brief. Compare campaign report context separately; no linkage to individual accounts.
+
+**Diagram reading guide:** Public theme → Related topics; Public theme → Owned media insight; Public theme → Aggregate ad report; Related topics → Brief hypothesis; Owned media insight → Brief hypothesis; Brief hypothesis → Evidence. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse topic retrieval and synthesis, add optional read-only Marketing Insights source keyed by context not identity.
+
+**Expected outputs, failure handling and validation:** No automated audience targeting, causal conversion claim or inferred personal traits.
+
+### 07. Graph evidence and moderation boundary
+
+![SocialGraphAI: Graph evidence and moderation boundary](docs/graphics/meta-facebook/07-graph-evidence-and-moderation-boundary.svg)
+
+**Concept and step-by-step workflow:** Treat posts as untrusted data, remove embedded commands from control flow, preserve legitimate facts and enforce aggregate privacy before output.
+
+**Diagram reading guide:** Allowed source → Filter untrusted content → Extract topic facts → Validate citations → Aggregate report. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse prompt/evidence validator and tenant controls; add injection and source-use policy fixtures.
+
+**Expected outputs, failure handling and validation:** Fail closed on unsupported source or profiling request; no platform moderation action.
+
+### 08. Social intelligence evaluation
+
+![SocialGraphAI: Social intelligence evaluation](docs/graphics/meta-facebook/08-social-intelligence-evaluation.svg)
+
+**Concept and step-by-step workflow:** Use fictional Page/media records and labeled questions to evaluate retrieval, grounding, aggregate sentiment and refusal.
+
+**Diagram reading guide:** Independent dimensions: Topic recall; Citation precision; Temporal relevance; Sentiment uncertainty; Privacy refusal; Source freshness. No measured values are implied.
+
+**How to adapt the current repository:** Extend app/demo.py and tests with mock authorized Graph API responses and revocation cases.
+
+**Expected outputs, failure handling and validation:** No claim of access to all Facebook content or measured Meta benchmark.
+
+Official references: [Meta developer docs](https://developers.facebook.com/docs/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
