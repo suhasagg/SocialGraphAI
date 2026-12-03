@@ -479,3 +479,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No measured Microsoft/LinkedIn product benchmark or deployed integration.
 
 References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Entertainment narrative and public content research.** Reuse app/store.py, embedding.py, agents.py and connectors.py for authorized public content, topic links, narrative/sentiment and hybrid retrieval. No private viewer history or unapproved scraping.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Public title-discussion topic graph
+
+![SocialGraphAI: Public title-discussion topic graph](docs/graphics/netflix/01-public-title-discussion-topic-graph.svg)
+
+**Concept and step-by-step architecture:** Resolve title identity, retrieve approved public or licensed content and map recurring themes to title metadata. Keep discussion separate from factual title metadata and viewing behavior.
+
+**Diagram reading guide:** Research title → Authorized public posts; Research title → Related themes; Authorized public posts → Reviewed title mapping; Related themes → Reviewed title mapping; Reviewed title mapping → Aggregate narrative. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend canonical source record and topic graph with title ID and source authorization, preserve source timestamps and evidence IDs.
+
+**Expected outputs, failure handling and validation:** Ambiguous title or unavailable source remains unknown; no individual profiling.
+
+### 02. Launch narrative timeline
+
+![SocialGraphAI: Launch narrative timeline](docs/graphics/netflix/02-launch-narrative-timeline.svg)
+
+**Concept and step-by-step architecture:** Compare comparable windows and source coverage, detect aggregate theme shifts and preserve contradictory evidence. Avoid interpreting social activity as actual streams.
+
+**Diagram reading guide:** Pre-launch window → Coverage normalization; Launch window → Coverage normalization; Coverage normalization → Theme change evidence; Theme change evidence → Qualified report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse activity and narrative specialists; add explicit release window and source coverage schema.
+
+**Expected outputs, failure handling and validation:** Sparse data and deleted sources flagged; no prediction of Netflix viewing hours.
+
+### 03. Spoiler-aware evidence retrieval
+
+![SocialGraphAI: Spoiler-aware evidence retrieval](docs/graphics/netflix/03-spoiler-aware-evidence-retrieval.svg)
+
+**Concept and step-by-step architecture:** Fuse lexical/vector candidates and expand bounded topic graph, apply user-selected spoiler preference and verify sources before generating summary.
+
+**Diagram reading guide:** Research query → Lexical results; Research query → Vector results; Lexical results → Topic expansion; Vector results → Topic expansion; Topic expansion → Spoiler-filtered summary. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse embedding.py and store.py; add optional spoiler metadata with deterministic output filter, not assumed perfect model classification.
+
+**Expected outputs, failure handling and validation:** Test ambiguous spoiler and invalid citation; omit uncertain detail when necessary.
+
+### 04. Creative research topic mapping
+
+![SocialGraphAI: Creative research topic mapping](docs/graphics/netflix/04-creative-research-topic-mapping.svg)
+
+**Concept and step-by-step architecture:** Compare aggregate theme evidence to authorized promotional descriptors using documented contextual mapping, not personal identity joins. Produce testable creative hypothesis.
+
+**Diagram reading guide:** Public theme evidence → Explicit topical mapping; Approved artwork descriptors → Explicit topical mapping; Explicit topical mapping → Evidence review; Evidence review → Creative brief. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse topic synthesis and optional research connectors; add separate asset descriptors and purpose-bound analysis contract.
+
+**Expected outputs, failure handling and validation:** No causal uplift or targeted member profiling; no automatic publishing.
+
+### 05. Aggregate sentiment uncertainty
+
+![SocialGraphAI: Aggregate sentiment uncertainty](docs/graphics/netflix/05-aggregate-sentiment-uncertainty.svg)
+
+**Concept and step-by-step architecture:** Aggregate contextual language evidence, retain mixed and ironic examples and disclose uncertainty. Never infer personal sensitive traits or authoritative opinion of every viewer.
+
+**Diagram reading guide:** Topic evidence → Positive and negative signals; Topic evidence → Mixed or ironic context; Positive and negative signals → Coverage review; Mixed or ironic context → Coverage review; Coverage review → Qualified sentiment. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse sentiment specialist; add evidence coverage and disagreement fields, avoid personal-level reports.
+
+**Expected outputs, failure handling and validation:** Test sarcasm, contradictory sources and sparse windows; no sentiment guarantee.
+
+### 06. Entertainment research regression
+
+![SocialGraphAI: Entertainment research regression](docs/graphics/netflix/06-entertainment-research-regression.svg)
+
+**Concept and step-by-step architecture:** Evaluate known title references, topic recall and source grounding independently from privacy and spoiler refusal on fictional posts.
+
+**Diagram reading guide:** Synthetic discussion corpus → Title resolution; Synthetic discussion corpus → Topic retrieval; Synthetic discussion corpus → Privacy and spoiler tests; Title resolution → Release report; Topic retrieval → Release report; Privacy and spoiler tests → Release report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend app/demo.py and existing tests; use mock licensed public content adapter and revocation fixtures.
+
+**Expected outputs, failure handling and validation:** No live Netflix or social provider integration; no fabricated engagement benchmark.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/discovering-creative-insights-in-promotional-artwork-295e4d788db5). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
