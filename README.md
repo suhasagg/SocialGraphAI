@@ -150,6 +150,12 @@ References: [LangGraph StateGraph](https://reference.langchain.com/python/langgr
 
 Contextual trend evidence for advertising research. Existing authorized public content graph, hybrid retrieval, topic and sentiment analysis, bounded native workflow. Ads use is aggregate contextual research, not personal profiling. These ten diagrams describe independent conceptual proposals; they do not claim live Google integration, production deployment, measured results or affiliation.
 
+### Adaptation strategy for the current repository
+
+Reuse app/models.py canonical post schema, store.py graph/provenance, embedding.py retrieval, agents.py specialist workflow and connectors.py authorized-source adapters. Add read-only aggregate Google Ads keyword/campaign reporting and explicit contextual topic mapping; no person-level advertising profiling or activation.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Topic evidence graph
 
 ![SocialGraphAI: Topic evidence graph](docs/graphics/google-ads/01-system-architecture.svg)
@@ -157,6 +163,12 @@ Contextual trend evidence for advertising research. Existing authorized public c
 **Concept and architecture.** Connect public topic evidence to candidate search themes; never infer individual targeting characteristics.
 
 **How to read it.** Nodes are domain components and arrows identify proposed dependencies or associations. Components: Public topic; Authorized post; Related topic; Search theme; Evidence source; Aggregate report.
+
+**Step-by-step workflow:** Resolve research topic, retrieve authorized public posts, follow related-topic and source evidence edges, then map candidate contextual search themes using explicit vocabulary.
+
+**How to adapt the current repository:** Reuse app/store.py adjacency and provenance and app/agents.py topical analysis; add proposed aggregate Ads search-theme metadata nodes without user identity edges.
+
+**Outputs, failure handling and validation:** Return cited topic evidence and candidate themes; reject unauthorized content and avoid personal targeting claims.
 
 ### 02. Hybrid retrieval fusion
 
@@ -166,6 +178,12 @@ Contextual trend evidence for advertising research. Existing authorized public c
 
 **How to read it.** Branches show independent inputs or analyses that converge for a checked result. Components: Research question; Lexical ranking; Vector ranking; Bounded graph expansion; Evidence synthesis.
 
+**Step-by-step workflow:** Generate lexical and vector candidate rankings, fuse scores, expand bounded graph neighborhood, preserve source references and pass verified evidence to synthesis.
+
+**How to adapt the current repository:** Reuse app/embedding.py, store.py retrieval and native workflow; add aggregate keyword-theme evidence as a separate retrieval source rather than mix raw metrics into embeddings.
+
+**Outputs, failure handling and validation:** Test ranking recall, duplicate sources, graph depth limit and unsupported citations; abstain when evidence is insufficient.
+
 ### 03. Narrative evolution
 
 ![SocialGraphAI: Narrative evolution](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -173,6 +191,12 @@ Contextual trend evidence for advertising research. Existing authorized public c
 **Concept and architecture.** Track aggregate changes over time; do not claim actual market demand from social activity alone.
 
 **How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Topic observed; Aggregate activity; Narrative shift; Evidence refresh; Review theme.
+
+**Step-by-step workflow:** Group observations by reporting window, compare aggregate activity and themes, track narrative shifts with source timestamps and refresh evidence before review.
+
+**How to adapt the current repository:** Reuse existing aggregate activity/narrative specialists; add a versioned topic time-series schema and explicit mapping to Ads aggregate reporting windows.
+
+**Outputs, failure handling and validation:** Test sparse periods, late posts and source coverage changes; social activity is not actual search demand or conversion evidence.
 
 ### 04. Sentiment uncertainty
 
@@ -182,6 +206,12 @@ Contextual trend evidence for advertising research. Existing authorized public c
 
 **How to read it.** Compare separate criteria; cells are not measurements. Components: Positive evidence; Negative evidence; Mixed context; Sarcasm uncertainty; Source coverage; Review threshold.
 
+**Step-by-step workflow:** For each aggregate topic examine positive, negative and mixed evidence, ambiguity/sarcasm and source coverage; report uncertainty instead of a single authoritative label.
+
+**How to adapt the current repository:** Reuse existing sentiment analysis; add structured evidence counts and uncertainty annotations before synthesis.
+
+**Outputs, failure handling and validation:** Test ambiguous language and contradictory sources; prohibit sentiment profiles of individual users and unsupported targeting recommendations.
+
 ### 05. Contextual keyword research
 
 ![SocialGraphAI: Contextual keyword research](docs/graphics/google-ads/05-governance.svg)
@@ -189,6 +219,12 @@ Contextual trend evidence for advertising research. Existing authorized public c
 **Concept and architecture.** Candidate keywords are hypotheses; no automatic audience creation or ad bidding.
 
 **How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Public theme; Retrieve related topics; Compare allowed search aggregates; Propose keyword hypotheses; Human review.
+
+**Step-by-step workflow:** Resolve public theme, expand related topics, compare permitted aggregate search-theme metrics, propose keyword hypotheses with sources and send for review.
+
+**How to adapt the current repository:** Reuse topical GraphRAG and add read-only Ads keyword report adapter with compatible dimensions and explicit theme-to-keyword mapping.
+
+**Outputs, failure handling and validation:** Return contextual keyword ideas only; test missing metrics and no automatic ad targeting, activation or bidding.
 
 ### 06. Google data isolation
 
@@ -198,6 +234,12 @@ Contextual trend evidence for advertising research. Existing authorized public c
 
 **How to read it.** Sources are separated from mapping and analysis outputs. Components: Authorized public content; Ads aggregate keyword reports; BigQuery topic summaries; Explicit topic mapping; Evidence graph; Aggregate research.
 
+**Step-by-step workflow:** Ingest authorized public content and Ads aggregate reports separately, normalize time/topic labels, map through approved contextual keys, then store aggregate evidence with provenance.
+
+**How to adapt the current repository:** Extend app/connectors.py with proposed Google adapter and store.py with source-qualified aggregate records; do not cross-join user identifiers.
+
+**Outputs, failure handling and validation:** Test scope mismatch, unauthorized source and incompatible granularity; preserve source boundaries and data-use restrictions.
+
 ### 07. Source provenance map
 
 ![SocialGraphAI: Source provenance map](docs/graphics/google-ads/07-use-case.svg)
@@ -205,6 +247,12 @@ Contextual trend evidence for advertising research. Existing authorized public c
 **Concept and architecture.** Record source provenance and time windows; abstain on conflicting or inadequate evidence.
 
 **How to read it.** Nodes are domain components and arrows identify proposed dependencies or associations. Components: Trend claim; Public source A; Public source B; Timestamp; Topic edge; Audit record.
+
+**Step-by-step workflow:** For each trend claim resolve source posts, observed timestamps, topic relationships and evidence IDs, then verify citation validity and contradictory sources.
+
+**How to adapt the current repository:** Reuse durable graph adjacency and provenance in store.py and evaluator in agents.py; add source revision/report timestamps for Google context.
+
+**Outputs, failure handling and validation:** Test stale evidence, invalid source IDs and insufficient coverage; return qualified hypothesis or abstention.
 
 ### 08. Privacy and policy gate
 
@@ -214,6 +262,12 @@ Contextual trend evidence for advertising research. Existing authorized public c
 
 **How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Authorized source; Aggregate only; Remove personal profiling; Check usage rights; Release research summary.
 
+**Step-by-step workflow:** Validate source authorization and purpose, aggregate evidence, exclude personal profiling and sensitive targeting, check content usage rights and release only a reviewed research summary.
+
+**How to adapt the current repository:** Reuse existing tenant authentication/rate limits and policy checks; extend with explicit aggregate-only advertising output contract.
+
+**Outputs, failure handling and validation:** Test attempts to infer individual identity or private attributes; deny and avoid exposing raw identifiers in logs.
+
 ### 09. Advertising research scenario
 
 ![SocialGraphAI: Advertising research scenario](docs/graphics/google-ads/09-domain-controls.svg)
@@ -222,6 +276,12 @@ Contextual trend evidence for advertising research. Existing authorized public c
 
 **How to read it.** Branches show independent inputs or analyses that converge for a checked result. Components: Seasonal product theme; Topic activity evidence; Related search theme; Cited research brief.
 
+**Step-by-step workflow:** For a fictional seasonal product theme, retrieve related public-topic evidence, compare contextual keyword themes from approved aggregate data and generate cited research brief.
+
+**How to adapt the current repository:** Reuse SocialGraph topic and synthesis agents; add a separate Ads context task with typed output and evidence validation.
+
+**Outputs, failure handling and validation:** State alternative explanations and missing metrics; no claim of conversion uplift or observed ROAS.
+
 ### 10. Trend evaluation plan
 
 ![SocialGraphAI: Trend evaluation plan](docs/graphics/google-ads/10-domain-validation.svg)
@@ -229,3 +289,10 @@ Contextual trend evidence for advertising research. Existing authorized public c
 **Concept and architecture.** Use synthetic public-content fixtures and labeled relevance, not unverified benchmark claims.
 
 **How to read it.** Compare separate criteria; cells are not measurements. Components: Topic retrieval recall; Evidence citation; Temporal relevance; Privacy refusal; Sentiment calibration; Unsupported claim checks.
+
+**Step-by-step workflow:** Build synthetic topic graph, labeled retrieval queries and evidence/temporal/privacy cases; run local and native orchestration and compare citation correctness.
+
+**How to adapt the current repository:** Extend app/demo.py and tests with mocked Ads aggregate reports and contextual mappings, including adversarial personal-profile requests.
+
+**Outputs, failure handling and validation:** Measure topic recall, provenance, temporal relevance and refusal behavior; no measured Google benchmark claimed.
+
