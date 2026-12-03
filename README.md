@@ -146,38 +146,86 @@ Local run: **9 passed, 1 skipped**. The native LangGraph test was skipped becaus
 
 References: [LangGraph StateGraph](https://reference.langchain.com/python/langgraph/graph/state/StateGraph), [X developer docs](https://docs.x.com/), [YouTube Data API](https://developers.google.com/youtube/v3/docs/search/list).
 
-## Google Ads engineering — detailed visual reference gallery
+## Google Ads engineering — repository-specific visual design gallery
 
-Eight conceptual diagrams describe proposed Google Ads extensions. Existing project capabilities remain as documented; proposed graphs, connectors and cloud services are not claims of implementation, benchmark results or affiliation.
+Contextual trend evidence for advertising research. Existing authorized public content graph, hybrid retrieval, topic and sentiment analysis, bounded native workflow. Ads use is aggregate contextual research, not personal profiling. These ten diagrams describe independent conceptual proposals; they do not claim live Google integration, production deployment, measured results or affiliation.
 
-### End-to-end reference architecture
+### 01. Topic evidence graph
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+![SocialGraphAI: Topic evidence graph](docs/graphics/google-ads/01-system-architecture.svg)
 
-### Typed advertising knowledge graph
+**Concept and architecture.** Connect public topic evidence to candidate search themes; never infer individual targeting characteristics.
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**How to read it.** Nodes are domain components and arrows identify proposed dependencies or associations. Components: Public topic; Authorized post; Related topic; Search theme; Evidence source; Aggregate report.
 
-### Bounded multi-agent reasoning
+### 02. Hybrid retrieval fusion
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+![SocialGraphAI: Hybrid retrieval fusion](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-### Data ingestion and freshness
+**Concept and architecture.** Merge relevance signals and preserve provenance; separate quoted evidence from model interpretation.
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**How to read it.** Branches show independent inputs or analyses that converge for a checked result. Components: Research question; Lexical ranking; Vector ranking; Bounded graph expansion; Evidence synthesis.
 
-### Security and human approval
+### 03. Narrative evolution
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+![SocialGraphAI: Narrative evolution](docs/graphics/google-ads/03-agent-workflow.svg)
 
-### Retrieval, reasoning and SLO plan
+**Concept and architecture.** Track aggregate changes over time; do not claim actual market demand from social activity alone.
 
-![Retrieval, reasoning and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Topic observed; Aggregate activity; Narrative shift; Evidence refresh; Review theme.
 
-### Advertising decision walkthrough
+### 04. Sentiment uncertainty
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+![SocialGraphAI: Sentiment uncertainty](docs/graphics/google-ads/04-data-pipeline.svg)
 
-### Google Cloud deployment blueprint
+**Concept and architecture.** Sentiment summaries are uncertain and context-dependent; inspect source coverage rather than label individuals.
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**How to read it.** Compare separate criteria; cells are not measurements. Components: Positive evidence; Negative evidence; Mixed context; Sarcasm uncertainty; Source coverage; Review threshold.
+
+### 05. Contextual keyword research
+
+![SocialGraphAI: Contextual keyword research](docs/graphics/google-ads/05-governance.svg)
+
+**Concept and architecture.** Candidate keywords are hypotheses; no automatic audience creation or ad bidding.
+
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Public theme; Retrieve related topics; Compare allowed search aggregates; Propose keyword hypotheses; Human review.
+
+### 06. Google data isolation
+
+![SocialGraphAI: Google data isolation](docs/graphics/google-ads/06-evaluation.svg)
+
+**Concept and architecture.** No cross-source person-level join, account identity inference or private social data access.
+
+**How to read it.** Sources are separated from mapping and analysis outputs. Components: Authorized public content; Ads aggregate keyword reports; BigQuery topic summaries; Explicit topic mapping; Evidence graph; Aggregate research.
+
+### 07. Source provenance map
+
+![SocialGraphAI: Source provenance map](docs/graphics/google-ads/07-use-case.svg)
+
+**Concept and architecture.** Record source provenance and time windows; abstain on conflicting or inadequate evidence.
+
+**How to read it.** Nodes are domain components and arrows identify proposed dependencies or associations. Components: Trend claim; Public source A; Public source B; Timestamp; Topic edge; Audit record.
+
+### 08. Privacy and policy gate
+
+![SocialGraphAI: Privacy and policy gate](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**Concept and architecture.** Restrict use to contextual research and lawful data; do not expose raw personal profiles.
+
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Authorized source; Aggregate only; Remove personal profiling; Check usage rights; Release research summary.
+
+### 09. Advertising research scenario
+
+![SocialGraphAI: Advertising research scenario](docs/graphics/google-ads/09-domain-controls.svg)
+
+**Concept and architecture.** Illustrative topic exploration may inform a brief, not demonstrate observed conversion or ROAS improvement.
+
+**How to read it.** Branches show independent inputs or analyses that converge for a checked result. Components: Seasonal product theme; Topic activity evidence; Related search theme; Cited research brief.
+
+### 10. Trend evaluation plan
+
+![SocialGraphAI: Trend evaluation plan](docs/graphics/google-ads/10-domain-validation.svg)
+
+**Concept and architecture.** Use synthetic public-content fixtures and labeled relevance, not unverified benchmark claims.
+
+**How to read it.** Compare separate criteria; cells are not measurements. Components: Topic retrieval recall; Evidence citation; Temporal relevance; Privacy refusal; Sentiment calibration; Unsupported claim checks.
