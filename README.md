@@ -51,6 +51,8 @@ The graph uses LangGraph by default. For restricted/offline environments with Fa
 
 ## Agent architecture
 
+![SocialGraph AI system architecture](docs/graphics/architecture.svg)
+
 ```mermaid
 flowchart TD
   A[Authorized APIs or JSON] --> B[Normalize and extract topics]
@@ -70,6 +72,22 @@ flowchart TD
 ```
 
 The join is `add_edge(["sentiment_agent", "trend_agent", "narrative_agent"], "synthesizer")`, which waits for all three predecessor branches. Each wrapper publishes only its own output key, preventing concurrent state collisions. The evaluator only verifies citation IDs, not whether a source semantically entails a claim. See `docs/ARCHITECTURE.md` for the retrieval formula and limitations.
+
+## GraphRAG knowledge graph
+
+![Illustrative post-topic knowledge graph](docs/graphics/graphrag-example.svg)
+
+Fictional example: related posts are connected through shared topics. The diagram illustrates graph expansion, not a verified real-world social network.
+
+## Technology stack
+
+![Technology stack](docs/graphics/technology-stack.svg)
+
+## Product potential
+
+![Subjective product concept scorecard](docs/graphics/product-scorecard.svg)
+
+These are illustrative concept ratings, not measured market benchmarks or a production-readiness certification.
 
 ## API examples
 
@@ -103,6 +121,8 @@ JSON import format (array inside the API's `posts` field, bare array in UI):
 Set `X_BEARER_TOKEN` or `YOUTUBE_API_KEY` to use the corresponding official endpoint. Access, retention, redistribution and allowed uses depend on your platform agreement. YouTube connector imports video title and description, not comments or transcripts, and reports engagement as zero (unknown). X imports recent results only and sums available public interaction counts. Other platform names are accepted for authorized imports, not live connectors. Do not infer reach or compare engagement across providers without normalizing their metrics. No private scraping, author identity graph, deanonymization, automated targeting or publishing is implemented.
 
 ## Tests and deployment status
+
+![Recorded local test results](docs/graphics/test-results.svg)
 
 ```bash
 python -m pytest -q
