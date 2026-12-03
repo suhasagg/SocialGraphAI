@@ -399,3 +399,83 @@ Independent proposed adaptations; no live Meta integration, official affiliation
 **Expected outputs, failure handling and validation:** No claim of access to all Facebook content or measured Meta benchmark.
 
 Official references: [Meta developer docs](https://developers.facebook.com/docs/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft-oriented enterprise topic intelligence and contextual research.** Reuse app/store.py, embedding.py, agents.py and connectors.py for authorized content, topic graphs, hybrid retrieval and evidence validation. Microsoft adaptation uses approved Teams/SharePoint content or licensed aggregate research; not unrestricted LinkedIn scraping or employee profiling.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Authorized workplace topic graph
+
+![SocialGraphAI: Authorized workplace topic graph](docs/graphics/microsoft-azure/01-authorized-workplace-topic-graph.svg)
+
+**Concept and step-by-step workflow:** Map only authorized source records to contextual topics and relationships, preserve source/time/access references and derive aggregate themes rather than profiles.
+
+**Diagram reading guide:** Topic → Permitted Teams thread; Topic → Permitted SharePoint document; Permitted Teams thread → Related topic; Permitted SharePoint document → Related topic; Related topic → Aggregate evidence. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend canonical content schema and connectors.py with approved Microsoft Graph/Work IQ reads where supported; keep source-specific permissions and retention.
+
+**Expected outputs, failure handling and validation:** Reject denied source and individual profiling request; no private chats or LinkedIn graph access assumed.
+
+### 02. Permission-aware hybrid topic retrieval
+
+![SocialGraphAI: Permission-aware hybrid topic retrieval](docs/graphics/microsoft-azure/02-permission-aware-hybrid-topic-retrieval.svg)
+
+**Concept and step-by-step workflow:** Apply trusted scope before both retrieval branches, fuse ranks, expand only permitted neighbors and validate source citations. Recheck access for stale records.
+
+**Diagram reading guide:** Research query → ACL-filtered lexical search; Research query → ACL-filtered vector search; ACL-filtered lexical search → Bounded graph expansion; ACL-filtered vector search → Bounded graph expansion; Bounded graph expansion → Cited summary. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse embedding.py/store.py and agent evaluator; optionally add Azure AI Search provider for index, preserve typed graph boundary.
+
+**Expected outputs, failure handling and validation:** Unauthorized topic edge cannot leak source text; test revoked access and fabricated citation.
+
+### 03. Aggregate theme evolution
+
+![SocialGraphAI: Aggregate theme evolution](docs/graphics/microsoft-azure/03-aggregate-theme-evolution.svg)
+
+**Concept and step-by-step workflow:** Compare topic-level activity across equivalent windows and account for coverage changes, late records and uncertainty. Do not infer employee productivity or performance.
+
+**Diagram reading guide:** Topic window A → Compare coverage; Topic window B → Compare coverage; Compare coverage → Refresh authorized evidence; Refresh authorized evidence → Trend review. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse narrative and activity specialists; add explicit time/source coverage metadata and aggregate-only output contract.
+
+**Expected outputs, failure handling and validation:** Sparse evidence remains uncertain; no surveillance or individual sentiment ranking.
+
+### 04. Contextual advertising hypothesis
+
+![SocialGraphAI: Contextual advertising hypothesis](docs/graphics/microsoft-azure/04-contextual-advertising-hypothesis.svg)
+
+**Concept and step-by-step workflow:** Connect permitted aggregate public-topic evidence with compatible search campaign/keyword context by reviewed topical mapping, not personal identifiers.
+
+**Diagram reading guide:** Authorized public research theme → Explicit topical mapping; Microsoft Ads aggregate report → Explicit topical mapping; Explicit topical mapping → Evidence review; Evidence review → Draft brief. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Add separate Microsoft Advertising report adapter in connectors.py; restrict workplace data from advertising use unless independently authorized and appropriate.
+
+**Expected outputs, failure handling and validation:** No cross-source identity joins or sensitive targeting; no actual demand or conversion claim.
+
+### 05. Untrusted content and retention
+
+![SocialGraphAI: Untrusted content and retention](docs/graphics/microsoft-azure/05-untrusted-content-and-retention.svg)
+
+**Concept and step-by-step workflow:** Validate authorized purpose and access, extract topic evidence without following embedded instructions, minimize personal detail and enforce retention.
+
+**Diagram reading guide:** Source permission → Treat content as data; Treat content as data → Topic extraction; Topic extraction → Redact personal detail; Redact personal detail → Retention and audit. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse current tenant and evidence checks; add Microsoft resource revocation/deletion mapping and purpose restrictions.
+
+**Expected outputs, failure handling and validation:** Test injection and deleted source; no secret or personal profile in output.
+
+### 06. Topic intelligence evaluation
+
+![SocialGraphAI: Topic intelligence evaluation](docs/graphics/microsoft-azure/06-topic-intelligence-evaluation.svg)
+
+**Concept and step-by-step workflow:** Use fictional messages/docs and authorized public-content fixtures to evaluate recall, source validity and aggregate privacy independently.
+
+**Diagram reading guide:** Synthetic content graph → Topic recall; Synthetic content graph → Temporal relevance; Synthetic content graph → Privacy and citation; Topic recall → Release review; Temporal relevance → Release review; Privacy and citation → Release review. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend app/demo.py/tests with mocked Microsoft resource responses and revocation cases; compare local/native graph modes.
+
+**Expected outputs, failure handling and validation:** No measured Microsoft/LinkedIn product benchmark or deployed integration.
+
+References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
