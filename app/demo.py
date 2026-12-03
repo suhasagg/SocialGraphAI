@@ -1,0 +1,5 @@
+from .models import Post
+
+def sample():
+    rows=[('x','Atlas AI launch has excellent battery life #AtlasAI',['atlas ai','battery']),('youtube','Atlas AI review: great camera, expensive subscription',['atlas ai','subscription']),('reddit','Subscription pricing is expensive; users report slow onboarding',['subscription','onboarding']),('x','Atlas AI support reports an outage and slow response',['atlas ai','outage']),('youtube','Nova device offers reliable onboarding and useful integrations',['nova','onboarding']),('reddit','Atlas AI firmware improved battery reliability',['atlas ai','battery']),('x','Nova camera is good, Atlas AI camera is excellent',['nova','atlas ai','camera']),('other','Subscription plans revised after customer feedback',['subscription']),('x','Support outage resolved; improved reliability',['outage','reliability']),('youtube','Atlas AI privacy controls walkthrough',['atlas ai','privacy'])]
+    return [Post(platform=p,external_id=f'demo-{i}',text=t,url=f'https://example.com/synthetic/{i}',published_at=f'2026-11-{20+i:02d}T10:00:00Z',engagement=20*i,topics=tags) for i,(p,t,tags) in enumerate(rows)]

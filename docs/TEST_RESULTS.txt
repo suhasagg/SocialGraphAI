@@ -1,0 +1,4 @@
+.......s..                                                               [100%]
+9 passed, 1 skipped in 0.45s
+JavaScript syntax: passed
+Python compilation: passed
